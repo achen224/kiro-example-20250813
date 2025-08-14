@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# 網站地圖
+Sitemap: https://myblog.example.com/sitemap.xml
+
+# 禁止爬取的路徑
+Disallow: /api/
+Disallow: /_nuxt/
