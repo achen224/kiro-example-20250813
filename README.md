@@ -1,59 +1,27 @@
-# 我的部落格
+# Blog-1 - Nuxt v4 部落格網站
 
 使用 Nuxt v4 和 Markdown 建立的現代化部落格網站。
 
-## 功能特色
+## 🌟 功能特色
 
-- ✨ 使用 Nuxt v4 框架
-- 📝 支援 Markdown 格式撰寫文章
-- 📱 響應式設計，適合各種裝置
-- 🎨 簡潔美觀的介面設計
-- 🚀 靜態生成，快速載入
-- 🔍 SEO 最佳化
-- 🏷️ 標籤系統
-- 📊 文章統計
+- 📝 **Markdown 支援** - 使用 Markdown 撰寫和管理文章
+- 🎨 **響應式設計** - 完美支援桌面、平板和手機
+- 🚀 **Nuxt v4** - 基於最新 Nuxt 框架的現代化架構
+- 🔍 **SEO 最佳化** - 內建 meta 標籤、sitemap 和 robots.txt
+- 📱 **行動優先** - 優先考慮行動裝置體驗
+- 🏷️ **標籤系統** - 文章分類和標籤雲功能
+- ⚡ **靜態生成** - 支援 SSG 部署，載入速度極快
+- 🎯 **TypeScript** - 完整的類型支援
 
-## 技術棧
+## 🛠️ 技術棧
 
-- **框架**: Nuxt v4
-- **前端**: Vue 3
-- **內容管理**: Nuxt Content v2
-- **樣式**: CSS3 (響應式設計)
+- **框架**: Nuxt v4.0.3
+- **內容管理**: Nuxt Content v2.13.2
+- **前端**: Vue 3 + TypeScript
+- **樣式**: 原生 CSS3 (響應式設計)
 - **部署**: 靜態生成 (SSG)
 
-## 專案結構
-
-```
-blog-1/
-├── app/
-│   ├── app.vue                 # 根組件
-│   ├── assets/
-│   │   └── css/
-│   │       └── main.css        # 全域樣式
-│   ├── components/
-│   │   ├── BlogPost.vue        # 文章卡片組件
-│   │   └── Navigation.vue      # 導航組件
-│   ├── composables/
-│   │   └── useBlog.js          # 部落格相關邏輯
-│   ├── layouts/
-│   │   └── default.vue         # 預設佈局
-│   ├── pages/
-│   │   ├── index.vue           # 首頁 (文章列表)
-│   │   ├── about.vue           # 關於頁面
-│   │   └── blog/
-│   │       └── [...slug].vue   # 動態文章頁面
-│   └── error.vue               # 錯誤頁面
-├── content/
-│   └── blog/                   # Markdown 文章檔案
-├── public/
-│   ├── favicon.ico
-│   ├── robots.txt
-│   └── sitemap.xml
-├── nuxt.config.ts              # Nuxt 配置
-└── package.json
-```
-
-## 開始使用
+## 🚀 快速開始
 
 ### 安裝依賴
 
@@ -67,98 +35,113 @@ npm install
 npm run dev
 ```
 
-開發伺服器將在 `http://localhost:3000` 啟動。
+訪問 [http://localhost:3000](http://localhost:3000) 查看網站
 
-### 建置生產版本
+### 建置專案
 
 ```bash
 npm run build
 ```
 
-### 預覽生產版本
-
-```bash
-npm run preview
-```
-
-## 撰寫文章
-
-1. 在 `content/blog/` 目錄下建立新的 `.md` 檔案
-2. 在檔案開頭加入 frontmatter：
-
-```yaml
----
-title: "文章標題"
-description: "文章摘要"
-date: "2024-01-25"
-tags: ["標籤1", "標籤2"]
-author: "作者名稱"
-published: true
----
-```
-
-3. 在 frontmatter 下方撰寫 Markdown 內容
-4. 儲存檔案，開發模式下會自動重新載入
-
-## 部署
-
-### 靜態生成
+### 生成靜態網站
 
 ```bash
 npm run generate
 ```
 
-生成的靜態檔案將在 `.output/public` 目錄中。
+### 預覽生成的網站
 
-### 部署到 Vercel
-
-1. 將專案推送到 GitHub
-2. 在 Vercel 中匯入專案
-3. 設定建置命令為 `npm run build`
-4. 設定輸出目錄為 `.output/public`
-
-### 部署到 Netlify
-
-1. 將專案推送到 GitHub
-2. 在 Netlify 中匯入專案
-3. 設定建置命令為 `npm run build`
-4. 設定發布目錄為 `.output/public`
-
-## 自訂配置
-
-### 修改網站資訊
-
-編輯 `nuxt.config.ts` 中的 `app.head` 部分：
-
-```typescript
-app: {
-  head: {
-    title: '你的部落格名稱',
-    meta: [
-      { name: 'description', content: '你的部落格描述' },
-      // 其他 meta 標籤...
-    ]
-  }
-}
+```bash
+npm run preview
 ```
 
-### 修改樣式
+## 📁 專案結構
 
-編輯 `app/assets/css/main.css` 來自訂網站樣式。
+```
+blog-1/
+├── app/
+│   ├── components/          # Vue 組件
+│   │   ├── BlogPost.vue     # 文章卡片組件
+│   │   └── Navigation.vue   # 導航組件
+│   ├── composables/         # 組合式函數
+│   │   └── useBlog.js       # 部落格相關邏輯
+│   ├── layouts/             # 佈局模板
+│   │   └── default.vue      # 預設佈局
+│   ├── pages/               # 頁面路由
+│   │   ├── index.vue        # 首頁
+│   │   ├── about.vue        # 關於頁面
+│   │   └── blog/
+│   │       └── [...slug].vue # 動態文章頁面
+│   └── assets/              # 靜態資源
+│       └── css/
+│           └── main.css     # 全域樣式
+├── content/
+│   └── blog/                # Markdown 文章
+├── public/                  # 公開檔案
+├── server/                  # 伺服器端程式碼
+└── .kiro/specs/             # 專案規格文件
+```
 
-### 新增頁面
+## 📝 新增文章
 
-在 `app/pages/` 目錄下建立新的 `.vue` 檔案即可自動生成路由。
+在 `content/blog/` 目錄下建立新的 `.md` 檔案：
 
-## 貢獻
+```markdown
+---
+title: "文章標題"
+description: "文章摘要"
+date: "2024-01-15"
+tags: ["標籤1", "標籤2"]
+author: "作者名稱"
+published: true
+---
 
-歡迎提交 Issue 和 Pull Request！
+# 文章內容
 
-## 授權
+這裡是文章的 Markdown 內容...
+```
+
+## 🎨 自訂樣式
+
+修改 `app/assets/css/main.css` 來自訂網站樣式。
+
+## 📊 已完成功能
+
+- ✅ 專案基礎結構和配置
+- ✅ Markdown 內容管理 (6 篇測試文章)
+- ✅ 響應式佈局和導航組件
+- ✅ 文章列表和詳細頁面
+- ✅ 部落格 Composable 邏輯
+- ✅ SEO 和 Meta 標籤管理
+- ✅ 404 錯誤處理
+- ✅ 關於頁面
+- ✅ 標籤系統
+- ✅ 全域樣式和響應式設計
+
+## 🚀 部署
+
+### Netlify
+1. 連接 Git 儲存庫
+2. 建置命令：`npm run generate`
+3. 發布目錄：`.output/public`
+
+### Vercel
+1. 連接 Git 儲存庫
+2. 框架預設：Nuxt.js
+3. 自動偵測建置設定
+
+詳細部署說明請參考 [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+## 📄 授權
 
 MIT License
 
-## 聯絡方式
+## 🤝 貢獻
 
-- Email: hello@example.com
-- GitHub: @username
+歡迎提交 Issue 和 Pull Request！
+
+---
+
+**開發者**: 使用 Kiro AI 協助開發  
+**版本**: v1.0.0  
+**最後更新**: 2024-01-15
